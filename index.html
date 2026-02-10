@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulación de Sales Binarias - IES Europa</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #2193b0 0%, #6dd5ed 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 1000px;
+            width: 100%;
+            padding: 40px;
+            animation: fadeIn 0.5s ease;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            color: #2193b0;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 2em;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 0.9em;
+        }
+
+        .screen {
+            display: none;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        .input-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #2193b0;
+        }
+
+        button {
+            background: linear-gradient(135deg, #2193b0 0%, #6dd5ed 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: block;
+            margin: 20px auto;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(33, 147, 176, 0.4);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .theory {
+            background: #e8f4f8;
+            padding: 25px;
+            border-radius: 12px;
+            margin: 25px 0;
+            border-left: 5px solid #2193b0;
+            text-align: left;
+        }
+
+        .theory h3 {
+            color: #2193b0;
+            margin-bottom: 15px;
+        }
+
+        .theory p {
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 12px;
+        }
+
+        .theory ul {
+            margin-left: 20px;
+            line-height: 1.8;
+            color: #555;
+        }
+
+        .theory li {
+            margin-bottom: 10px;
+        }
+
+        .theory strong {
+            color: #2193b0;
+        }
+
+        .example-box {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+
+        .example-box table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9em;
+        }
+
+        .example-box th {
+            background: #2193b0;
+            color: white;
+            padding: 10px;
+            text-align: left;
+        }
+
+        .example-box td {
+            padding: 8px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .progress {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 25px;
+            padding: 15px;
+            background: #e8f4f8;
+            border-radius: 10px;
+        }
+
+        .progress-item {
+            text-align: center;
+        }
+
+        .progress-label {
+            color: #666;
+            font-size: 0.9em;
+            margin-bottom: 5px;
+        }
+
+        .progress-value {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #2193b0;
+        }
+
+        .timer {
+            font-size: 2em;
+            color: #0c7b93;
+        }
+
+        .question-container {
+            background: #e8f4f8;
+            padding: 40px;
+            border-radius: 12px;
+            margin: 25px 0;
+            text-align: center;
+        }
+
+        .question-type {
+            font-size: 1.1em;
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .question-display {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin: 20px 0;
+            position: relative;
+        }
+
+        .given-info {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: #2193b0;
+            margin-bottom: 20px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .arrow-container {
+            margin: 30px 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .arrow {
+            font-size: 3em;
+            color: #6dd5ed;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.2);
+            }
+        }
+
+        .answer-input {
+            width: 100%;
+            max-width: 500px;
+            padding: 15px;
+            border: 3px solid #2193b0;
+            border-radius: 10px;
+            font-size: 1.5em;
+            text-align: center;
+            font-family: 'Courier New', monospace;
+            margin: 20px auto;
+            display: block;
+        }
+
+        .answer-input:focus {
+            outline: none;
+            border-color: #6dd5ed;
+            box-shadow: 0 0 15px rgba(33, 147, 176, 0.3);
+        }
+
+        .hint {
+            background: #fff3cd;
+            color: #856404;
+            padding: 12px;
+            border-radius: 8px;
+            margin: 15px 0;
+            font-size: 0.95em;
+        }
+
+        .feedback {
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+            text-align: center;
+            font-weight: 600;
+            display: none;
+        }
+
+        .feedback.correct {
+            background: #d4edda;
+            color: #155724;
+            display: block;
+        }
+
+        .feedback.incorrect {
+            background: #f8d7da;
+            color: #721c24;
+            display: block;
+        }
+
+        .results {
+            text-align: center;
+            padding: 30px;
+        }
+
+        .results h2 {
+            color: #2193b0;
+            font-size: 2em;
+            margin-bottom: 30px;
+        }
+
+        .result-item {
+            background: #e8f4f8;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .result-label {
+            font-size: 1.2em;
+            color: #333;
+        }
+
+        .result-value {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #2193b0;
+        }
+
+        .percentage {
+            font-size: 3em;
+            font-weight: bold;
+            color: #0c7b93;
+            margin: 20px 0;
+        }
+
+        .reactions-summary {
+            margin-top: 30px;
+            text-align: left;
+        }
+
+        .reactions-summary h3 {
+            color: #2193b0;
+            font-size: 1.5em;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .summary-section {
+            margin-bottom: 25px;
+        }
+
+        .summary-section h4 {
+            color: #155724;
+            background: #d4edda;
+            padding: 10px 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+
+        .summary-section.incorrect h4 {
+            color: #721c24;
+            background: #f8d7da;
+        }
+
+        .salt-item {
+            background: #e8f4f8;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            border-left: 5px solid #2193b0;
+        }
+
+        .salt-item.incorrect {
+            border-left-color: #dc3545;
+        }
+
+        .salt-number {
+            font-weight: bold;
+            color: #2193b0;
+            margin-bottom: 8px;
+        }
+
+        .salt-info {
+            font-family: 'Courier New', monospace;
+            font-size: 1.1em;
+            color: #333;
+            margin: 8px 0;
+        }
+
+        .answer-comparison {
+            margin-top: 10px;
+            padding: 10px;
+            background: white;
+            border-radius: 5px;
+        }
+
+        .user-answer {
+            color: #dc3545;
+            font-weight: bold;
+        }
+
+        .correct-answer {
+            color: #28a745;
+            font-weight: bold;
+        }
+
+        .answer-label {
+            font-size: 0.9em;
+            color: #666;
+            margin-right: 5px;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 1.5em;
+            }
+
+            .given-info {
+                font-size: 1.3em;
+            }
+
+            .arrow {
+                font-size: 2em;
+            }
+
+            .answer-input {
+                font-size: 1.2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧪 Formulación de Sales Binarias</h1>
+        <p class="subtitle">IES Europa - Móstoles</p>
+
+        <!-- Pantalla de inicio -->
+        <div id="welcomeScreen" class="screen active">
+            <div class="input-group">
+                <label for="studentName">Escribe tu nombre:</label>
+                <input type="text" id="studentName" placeholder="Tu nombre completo">
+            </div>
+
+            <div class="theory">
+                <h3>📚 Teoría sobre sales binarias</h3>
+                
+                <p><strong>¿Qué son las sales?</strong></p>
+                <p>Se denominan sales a todas aquellas sustancias que provienen de sustancias ácidas, en las cuales se han sustituido uno o varios átomos de hidrógeno por átomos de un elemento cualquiera, ya sea metal o no metal.</p>
+                
+                <p><strong>Tipos de sales:</strong></p>
+                <ul>
+                    <li><strong>Sal neutra:</strong> todos los átomos de H son sustituidos por otro elemento.</li>
+                    <li><strong>Sal ácida:</strong> solo se sustituyen parte de los H de la sustancia ácida.</li>
+                </ul>
+                
+                <p><strong>Formulación:</strong></p>
+                <p>Para formular estas sales se escribe en primer lugar el elemento menos electronegativo y a continuación el elemento más electronegativo.</p>
+                
+                <p><strong>Nomenclatura:</strong></p>
+                <p>Se añade el sufijo <strong>–uro</strong> al nombre del no metal y posteriormente el nombre del metal, utilizando la nomenclatura de composición recomendada por la IUPAC.</p>
+
+                <div class="example-box">
+                    <h4 style="margin-bottom: 10px; color: #2193b0;">Ejemplos de nomenclatura:</h4>
+                    <table>
+                        <tr>
+                            <th>Fórmula</th>
+                            <th>Prefijos multiplicadores</th>
+                            <th>Número de oxidación</th>
+                            <th>Carga iónica</th>
+                        </tr>
+                        <tr>
+                            <td>FeCl₂</td>
+                            <td>Dicloruro de hierro</td>
+                            <td>Cloruro de hierro (II)</td>
+                            <td>Cloruro de hierro(2+)</td>
+                        </tr>
+                        <tr>
+                            <td>PtBr₂</td>
+                            <td>Dibromuro de platino</td>
+                            <td>Bromuro de platino (II)</td>
+                            <td>Bromuro de platino(2+)</td>
+                        </tr>
+                        <tr>
+                            <td>CuI</td>
+                            <td>Yoduro de cobre</td>
+                            <td>Yoduro de cobre (I)</td>
+                            <td>Yoduro de cobre(1+)</td>
+                        </tr>
+                        <tr>
+                            <td>PBr₃</td>
+                            <td>Tribromuro de fósforo</td>
+                            <td>Bromuro de fósforo (III)</td>
+                            <td>Bromuro de fósforo (3+)</td>
+                        </tr>
+                        <tr>
+                            <td>CS₂</td>
+                            <td>Disulfuro de carbono</td>
+                            <td>Sulfuro de carbono (IV)</td>
+                            <td>Sulfuro de carbono (4+)</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <p style="margin-top: 15px;"><strong>En este ejercicio:</strong></p>
+                <ul>
+                    <li>Tendrás 10 preguntas sobre sales binarias</li>
+                    <li>Algunas veces te darán el nombre y deberás escribir la fórmula</li>
+                    <li>Otras veces te darán la fórmula y deberás escribir el nombre</li>
+                    <li>Puedes usar cualquier nomenclatura de composición para nombrar</li>
+                    <li>Se medirá el tiempo que tardas en completar todas las preguntas</li>
+                </ul>
+            </div>
+
+            <button onclick="startGame()">Comenzar el ejercicio</button>
+        </div>
+
+        <!-- Pantalla de juego -->
+        <div id="gameScreen" class="screen">
+            <div class="progress">
+                <div class="progress-item">
+                    <div class="progress-label">Pregunta</div>
+                    <div class="progress-value"><span id="currentQuestion">1</span>/10</div>
+                </div>
+                <div class="progress-item">
+                    <div class="progress-label">Aciertos</div>
+                    <div class="progress-value" id="correctCount">0</div>
+                </div>
+                <div class="progress-item">
+                    <div class="progress-label">Tiempo</div>
+                    <div class="progress-value timer" id="timer">00:00</div>
+                </div>
+            </div>
+
+            <div class="question-container">
+                <div class="question-type" id="questionType"></div>
+                
+                <div class="question-display">
+                    <div class="given-info" id="givenInfo"></div>
+                    
+                    <div class="arrow-container">
+                        <div class="arrow" id="arrowDisplay">⬇</div>
+                    </div>
+                    
+                    <input type="text" class="answer-input" id="answerInput" placeholder="Escribe tu respuesta aquí">
+                </div>
+
+                <div class="hint" id="hintBox"></div>
+            </div>
+
+            <div class="feedback" id="feedback"></div>
+
+            <button onclick="checkAnswer()">Comprobar respuesta</button>
+        </div>
+
+        <!-- Pantalla de resultados -->
+        <div id="resultsScreen" class="screen">
+            <div class="results">
+                <h2>🎉 ¡Ejercicio completado!</h2>
+                <h3 id="studentNameResult"></h3>
+                
+                <div class="percentage" id="percentageResult"></div>
+                
+                <div class="result-item">
+                    <span class="result-label">Respuestas correctas:</span>
+                    <span class="result-value" id="finalCorrect"></span>
+                </div>
+                
+                <div class="result-item">
+                    <span class="result-label">Respuestas incorrectas:</span>
+                    <span class="result-value" id="finalIncorrect"></span>
+                </div>
+                
+                <div class="result-item">
+                    <span class="result-label">Tiempo total:</span>
+                    <span class="result-value" id="finalTime"></span>
+                </div>
+
+                <div class="reactions-summary" id="saltsSummary"></div>
+
+                <button onclick="restartGame()">Realizar otro ejercicio</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Base de datos de sales binarias
+        const salts = [
+            // Metal + No metal del grupo 17 (halógenos)
+            { formula: 'NaCl', names: ['cloruro de sodio', 'cloruro de sodio'] },
+            { formula: 'KBr', names: ['bromuro de potasio', 'bromuro de potasio'] },
+            { formula: 'LiF', names: ['fluoruro de litio', 'fluoruro de litio'] },
+            { formula: 'CaI₂', names: ['diyoduro de calcio', 'yoduro de calcio', 'yoduro de calcio (ii)', 'yoduro de calcio(2+)'] },
+            { formula: 'MgCl₂', names: ['dicloruro de magnesio', 'cloruro de magnesio', 'cloruro de magnesio (ii)', 'cloruro de magnesio(2+)'] },
+            { formula: 'AlBr₃', names: ['tribromuro de aluminio', 'bromuro de aluminio', 'bromuro de aluminio (iii)', 'bromuro de aluminio(3+)'] },
+            { formula: 'FeCl₂', names: ['dicloruro de hierro', 'cloruro de hierro (ii)', 'cloruro de hierro(2+)'] },
+            { formula: 'FeCl₃', names: ['tricloruro de hierro', 'cloruro de hierro (iii)', 'cloruro de hierro(3+)'] },
+            { formula: 'CuBr', names: ['bromuro de cobre', 'bromuro de cobre (i)', 'bromuro de cobre(1+)'] },
+            { formula: 'CuBr₂', names: ['dibromuro de cobre', 'bromuro de cobre (ii)', 'bromuro de cobre(2+)'] },
+            { formula: 'AgCl', names: ['cloruro de plata', 'cloruro de plata (i)', 'cloruro de plata(1+)'] },
+            { formula: 'AuCl₃', names: ['tricloruro de oro', 'cloruro de oro (iii)', 'cloruro de oro(3+)'] },
+            { formula: 'PbI₂', names: ['diyoduro de plomo', 'yoduro de plomo (ii)', 'yoduro de plomo(2+)'] },
+            { formula: 'SnF₄', names: ['tetrafluoruro de estaño', 'fluoruro de estaño (iv)', 'fluoruro de estaño(4+)'] },
+            { formula: 'CoBr₂', names: ['dibromuro de cobalto', 'bromuro de cobalto (ii)', 'bromuro de cobalto(2+)'] },
+            { formula: 'NiCl₂', names: ['dicloruro de níquel', 'cloruro de níquel (ii)', 'cloruro de níquel(2+)'] },
+            { formula: 'ZnI₂', names: ['diyoduro de zinc', 'yoduro de zinc', 'yoduro de zinc (ii)', 'yoduro de zinc(2+)'] },
+            { formula: 'HgBr₂', names: ['dibromuro de mercurio', 'bromuro de mercurio (ii)', 'bromuro de mercurio(2+)'] },
+            { formula: 'CrCl₃', names: ['tricloruro de cromo', 'cloruro de cromo (iii)', 'cloruro de cromo(3+)'] },
+            { formula: 'MnF₂', names: ['difluoruro de manganeso', 'fluoruro de manganeso (ii)', 'fluoruro de manganeso(2+)'] },
+            
+            // Metal + No metal del grupo 16 (calcógenos)
+            { formula: 'Na₂S', names: ['sulfuro de disodio', 'sulfuro de sodio'] },
+            { formula: 'K₂O', names: ['óxido de dipotasio', 'óxido de potasio'] },
+            { formula: 'CaS', names: ['sulfuro de calcio', 'sulfuro de calcio (ii)', 'sulfuro de calcio(2+)'] },
+            { formula: 'MgO', names: ['óxido de magnesio', 'óxido de magnesio (ii)', 'óxido de magnesio(2+)'] },
+            { formula: 'Al₂S₃', names: ['trisulfuro de dialuminio', 'sulfuro de aluminio', 'sulfuro de aluminio (iii)', 'sulfuro de aluminio(3+)'] },
+            { formula: 'FeO', names: ['óxido de hierro', 'óxido de hierro (ii)', 'óxido de hierro(2+)'] },
+            { formula: 'Fe₂O₃', names: ['trióxido de dihierro', 'óxido de hierro (iii)', 'óxido de hierro(3+)'] },
+            { formula: 'CuS', names: ['sulfuro de cobre', 'sulfuro de cobre (ii)', 'sulfuro de cobre(2+)'] },
+            { formula: 'Cu₂S', names: ['sulfuro de dicobre', 'sulfuro de cobre (i)', 'sulfuro de cobre(1+)'] },
+            { formula: 'Ag₂O', names: ['óxido de diplata', 'óxido de plata', 'óxido de plata (i)', 'óxido de plata(1+)'] },
+            { formula: 'PbS', names: ['sulfuro de plomo', 'sulfuro de plomo (ii)', 'sulfuro de plomo(2+)'] },
+            { formula: 'ZnS', names: ['sulfuro de zinc', 'sulfuro de zinc (ii)', 'sulfuro de zinc(2+)'] },
+            { formula: 'Li₂Se', names: ['seleniuro de dilitio', 'seleniuro de litio'] },
+            { formula: 'BaO', names: ['óxido de bario', 'óxido de bario (ii)', 'óxido de bario(2+)'] },
+            { formula: 'SrS', names: ['sulfuro de estroncio', 'sulfuro de estroncio (ii)', 'sulfuro de estroncio(2+)'] },
+            
+            // No metal + No metal
+            { formula: 'NCl₃', names: ['tricloruro de nitrógeno', 'cloruro de nitrógeno (iii)', 'cloruro de nitrógeno(3+)'] },
+            { formula: 'PCl₃', names: ['tricloruro de fósforo', 'cloruro de fósforo (iii)', 'cloruro de fósforo(3+)'] },
+            { formula: 'PCl₅', names: ['pentacloruro de fósforo', 'cloruro de fósforo (v)', 'cloruro de fósforo(5+)'] },
+            { formula: 'SF₆', names: ['hexafluoruro de azufre', 'fluoruro de azufre (vi)', 'fluoruro de azufre(6+)'] },
+            { formula: 'CS₂', names: ['disulfuro de carbono', 'sulfuro de carbono (iv)', 'sulfuro de carbono(4+)'] },
+            { formula: 'SiS₂', names: ['disulfuro de silicio', 'sulfuro de silicio (iv)', 'sulfuro de silicio(4+)'] },
+            { formula: 'PI₃', names: ['triyoduro de fósforo', 'yoduro de fósforo (iii)', 'yoduro de fósforo(3+)'] },
+            { formula: 'BF₃', names: ['trifluoruro de boro', 'fluoruro de boro', 'fluoruro de boro (iii)', 'fluoruro de boro(3+)'] },
+            { formula: 'B₂S₃', names: ['trisulfuro de diboro', 'sulfuro de boro', 'sulfuro de boro (iii)', 'sulfuro de boro(3+)'] },
+            { formula: 'B₂Se₃', names: ['triseleniuro de diboro', 'seleniuro de boro', 'seleniuro de boro (iii)', 'seleniuro de boro(3+)'] },
+            { formula: 'ICl₇', names: ['heptacloruro de yodo', 'cloruro de yodo (vii)', 'cloruro de yodo(7+)'] },
+            { formula: 'BrF₇', names: ['heptafluoruro de bromo', 'fluoruro de bromo (vii)', 'fluoruro de bromo(7+)'] },
+            { formula: 'IBr₃', names: ['tribromuro de yodo', 'bromuro de yodo (iii)', 'bromuro de yodo(3+)'] },
+            { formula: 'As₂S₃', names: ['trisulfuro de diarsénico', 'sulfuro de arsénico (iii)', 'sulfuro de arsénico(3+)'] },
+            { formula: 'SiF₄', names: ['tetrafluoruro de silicio', 'fluoruro de silicio (iv)', 'fluoruro de silicio(4+)'] },
+            { formula: 'CCl₄', names: ['tetracloruro de carbono', 'cloruro de carbono (iv)', 'cloruro de carbono(4+)'] },
+            { formula: 'SeF₆', names: ['hexafluoruro de selenio', 'fluoruro de selenio (vi)', 'fluoruro de selenio(6+)'] },
+            { formula: 'IF₅', names: ['pentafluoruro de yodo', 'fluoruro de yodo (v)', 'fluoruro de yodo(5+)'] },
+            { formula: 'Cl₂O', names: ['óxido de dicloro', 'óxido de cloro (i)', 'óxido de cloro(1+)'] },
+            { formula: 'P₄S₃', names: ['trisulfuro de tetrafósforo', 'sulfuro de fósforo'] },
+            { formula: 'N₂O₃', names: ['trióxido de dinitrógeno', 'óxido de nitrógeno (iii)', 'óxido de nitrógeno(3+)'] },
+            { formula: 'SBr₂', names: ['dibromuro de azufre', 'bromuro de azufre (ii)', 'bromuro de azufre(2+)'] },
+            { formula: 'TeI₄', names: ['tetrayoduro de telurio', 'yoduro de telurio (iv)', 'yoduro de telurio(4+)'] },
+            { formula: 'Br₂O₅', names: ['pentaóxido de dibromo', 'óxido de bromo (v)', 'óxido de bromo(5+)'] },
+            { formula: 'S₂Cl₂', names: ['dicloruro de diazufre', 'cloruro de azufre (i)', 'cloruro de azufre(1+)'] }
+        ];
+
+        // Variables del juego
+        let studentName = '';
+        let currentQuestionIndex = 0;
+        let correctAnswers = 0;
+        let selectedSalts = [];
+        let questionTypes = []; // 'formula' o 'name'
+        let startTime;
+        let timerInterval;
+        let answerHistory = [];
+
+        // Normalizar texto para comparación
+        function normalizeText(text) {
+            return text
+                .toLowerCase()
+                .trim()
+                .replace(/\s+/g, ' ')
+                .replace(/\(/g, '(')
+                .replace(/\)/g, ')')
+                .replace(/\+/g, '+');
+        }
+
+        // Función para mezclar array
+        function shuffleArray(array) {
+            const newArray = [...array];
+            for (let i = newArray.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [newArray[i], newArray[j]] = [newArray[j], newArray[i]];
+            }
+            return newArray;
+        }
+
+        // Iniciar juego
+        function startGame() {
+            const nameInput = document.getElementById('studentName').value.trim();
+            if (!nameInput) {
+                alert('Por favor, escribe tu nombre antes de comenzar.');
+                return;
+            }
+
+            studentName = nameInput;
+            selectedSalts = shuffleArray(salts).slice(0, 10);
+            
+            // Generar tipos de preguntas aleatorias (50% fórmula, 50% nombre)
+            questionTypes = [];
+            for (let i = 0; i < 10; i++) {
+                questionTypes.push(Math.random() < 0.5 ? 'formula' : 'name');
+            }
+            
+            currentQuestionIndex = 0;
+            correctAnswers = 0;
+            answerHistory = [];
+
+            document.getElementById('welcomeScreen').classList.remove('active');
+            document.getElementById('gameScreen').classList.add('active');
+
+            startTime = Date.now();
+            timerInterval = setInterval(updateTimer, 1000);
+
+            showQuestion();
+        }
+
+        // Actualizar cronómetro
+        function updateTimer() {
+            const elapsed = Math.floor((Date.now() - startTime) / 1000);
+            const minutes = Math.floor(elapsed / 60).toString().padStart(2, '0');
+            const seconds = (elapsed % 60).toString().padStart(2, '0');
+            document.getElementById('timer').textContent = `${minutes}:${seconds}`;
+        }
+
+        // Mostrar pregunta
+        function showQuestion() {
+            const salt = selectedSalts[currentQuestionIndex];
+            const questionType = questionTypes[currentQuestionIndex];
+            
+            document.getElementById('currentQuestion').textContent = currentQuestionIndex + 1;
+            document.getElementById('correctCount').textContent = correctAnswers;
+
+            const questionTypeEl = document.getElementById('questionType');
+            const givenInfoEl = document.getElementById('givenInfo');
+            const arrowEl = document.getElementById('arrowDisplay');
+            const hintEl = document.getElementById('hintBox');
+            const answerInput = document.getElementById('answerInput');
+
+            answerInput.value = '';
+
+            if (questionType === 'formula') {
+                // Dar el nombre, pedir la fórmula
+                questionTypeEl.textContent = 'Del nombre a la fórmula';
+                givenInfoEl.textContent = salt.names[0];
+                arrowEl.textContent = '⬇';
+                hintEl.textContent = 'Escribe la fórmula química. Usa ₂, ₃, ₄, etc. para los subíndices (o simplemente 2, 3, 4...)';
+                answerInput.placeholder = 'Ej: FeCl₂ o FeCl2';
+            } else {
+                // Dar la fórmula, pedir el nombre
+                questionTypeEl.textContent = 'De la fórmula al nombre';
+                givenInfoEl.textContent = salt.formula;
+                arrowEl.textContent = '⬇';
+                hintEl.textContent = 'Escribe el nombre completo usando cualquier nomenclatura de composición';
+                answerInput.placeholder = 'Ej: Dicloruro de hierro';
+            }
+
+            // Ocultar feedback
+            document.getElementById('feedback').className = 'feedback';
+            document.getElementById('feedback').style.display = 'none';
+
+            answerInput.focus();
+        }
+
+        // Convertir subíndices normales a Unicode
+        function convertSubscripts(text) {
+            const subscriptMap = {
+                '0': '₀', '1': '₁', '2': '₂', '3': '₃', '4': '₄',
+                '5': '₅', '6': '₆', '7': '₇', '8': '₈', '9': '₉'
+            };
+            
+            return text.replace(/([A-Za-z])(\d+)/g, (match, letter, number) => {
+                return letter + number.split('').map(d => subscriptMap[d] || d).join('');
+            });
+        }
+
+        // Comprobar respuesta
+        function checkAnswer() {
+            const salt = selectedSalts[currentQuestionIndex];
+            const questionType = questionTypes[currentQuestionIndex];
+            const userAnswer = document.getElementById('answerInput').value.trim();
+
+            if (!userAnswer) {
+                alert('Por favor, escribe tu respuesta antes de comprobar.');
+                return;
+            }
+
+            let isCorrect = false;
+            let correctAnswer = '';
+
+            if (questionType === 'formula') {
+                // El usuario debe escribir la fórmula
+                correctAnswer = salt.formula;
+                const normalizedUserAnswer = convertSubscripts(normalizeText(userAnswer));
+                const normalizedCorrectAnswer = normalizeText(salt.formula);
+                isCorrect = normalizedUserAnswer === normalizedCorrectAnswer;
+            } else {
+                // El usuario debe escribir el nombre
+                correctAnswer = salt.names[0];
+                const normalizedUserAnswer = normalizeText(userAnswer);
+                isCorrect = salt.names.some(name => normalizeText(name) === normalizedUserAnswer);
+            }
+
+            const feedback = document.getElementById('feedback');
+
+            // Guardar en historial
+            answerHistory.push({
+                questionNumber: currentQuestionIndex + 1,
+                questionType: questionType,
+                given: questionType === 'formula' ? salt.names[0] : salt.formula,
+                expected: questionType === 'formula' ? 'fórmula' : 'nombre',
+                userAnswer: userAnswer,
+                correctAnswer: correctAnswer,
+                allValidNames: questionType === 'name' ? salt.names : null,
+                isCorrect: isCorrect
+            });
+
+            if (isCorrect) {
+                correctAnswers++;
+                feedback.className = 'feedback correct';
+                feedback.textContent = '✓ ¡Correcto! Muy bien formulado.';
+            } else {
+                feedback.className = 'feedback incorrect';
+                if (questionType === 'formula') {
+                    feedback.textContent = `✗ Incorrecto. La fórmula correcta es: ${correctAnswer}`;
+                } else {
+                    feedback.textContent = `✗ Incorrecto. Una respuesta correcta es: ${correctAnswer}`;
+                }
+            }
+
+            feedback.style.display = 'block';
+
+            // Pasar a la siguiente pregunta o terminar
+            setTimeout(() => {
+                currentQuestionIndex++;
+                if (currentQuestionIndex < 10) {
+                    showQuestion();
+                } else {
+                    endGame();
+                }
+            }, 2500);
+        }
+
+        // Terminar juego
+        function endGame() {
+            clearInterval(timerInterval);
+
+            const elapsed = Math.floor((Date.now() - startTime) / 1000);
+            const minutes = Math.floor(elapsed / 60).toString().padStart(2, '0');
+            const seconds = (elapsed % 60).toString().padStart(2, '0');
+
+            const percentage = Math.round((correctAnswers / 10) * 100);
+            const incorrectAnswers = 10 - correctAnswers;
+
+            document.getElementById('gameScreen').classList.remove('active');
+            document.getElementById('resultsScreen').classList.add('active');
+
+            document.getElementById('studentNameResult').textContent = studentName;
+            document.getElementById('percentageResult').textContent = `${percentage}%`;
+            document.getElementById('finalCorrect').textContent = `${correctAnswers} / 10`;
+            document.getElementById('finalIncorrect').textContent = incorrectAnswers;
+            document.getElementById('finalTime').textContent = `${minutes}:${seconds}`;
+
+            createSaltsSummary();
+        }
+
+        // Crear resumen de sales
+        function createSaltsSummary() {
+            const summaryContainer = document.getElementById('saltsSummary');
+            
+            const correctSalts = answerHistory.filter(item => item.isCorrect);
+            const incorrectSalts = answerHistory.filter(item => !item.isCorrect);
+
+            let summaryHTML = '<h3>📋 Resumen detallado de sales</h3>';
+
+            // Sección de respuestas correctas
+            if (correctSalts.length > 0) {
+                summaryHTML += '<div class="summary-section">';
+                summaryHTML += `<h4>✓ Respuestas correctas (${correctSalts.length})</h4>`;
+                
+                correctSalts.forEach(item => {
+                    const arrow = item.questionType === 'formula' ? '➜' : '➜';
+                    summaryHTML += `
+                        <div class="salt-item">
+                            <div class="salt-number">Pregunta ${item.questionNumber} - ${item.questionType === 'formula' ? 'Nombre → Fórmula' : 'Fórmula → Nombre'}</div>
+                            <div class="salt-info"><strong>Dato:</strong> ${item.given}</div>
+                            <div class="salt-info"><strong>Tu respuesta:</strong> ${item.userAnswer} ✓</div>
+                        </div>
+                    `;
+                });
+                
+                summaryHTML += '</div>';
+            }
+
+            // Sección de respuestas incorrectas
+            if (incorrectSalts.length > 0) {
+                summaryHTML += '<div class="summary-section incorrect">';
+                summaryHTML += `<h4>✗ Respuestas incorrectas (${incorrectSalts.length})</h4>`;
+                
+                incorrectSalts.forEach(item => {
+                    summaryHTML += `
+                        <div class="salt-item incorrect">
+                            <div class="salt-number">Pregunta ${item.questionNumber} - ${item.questionType === 'formula' ? 'Nombre → Fórmula' : 'Fórmula → Nombre'}</div>
+                            <div class="salt-info"><strong>Dato:</strong> ${item.given}</div>
+                            <div class="answer-comparison">
+                                <div style="margin-bottom: 8px;">
+                                    <span class="answer-label">Tu respuesta:</span>
+                                    <span class="user-answer">${item.userAnswer}</span>
+                                </div>
+                                <div>
+                                    <span class="answer-label">Respuesta correcta:</span>
+                                    <span class="correct-answer">${item.correctAnswer}</span>
+                                </div>
+                                ${item.allValidNames ? `<div style="margin-top: 8px; font-size: 0.85em; color: #666;">Otras opciones válidas: ${item.allValidNames.slice(1).join(', ')}</div>` : ''}
+                            </div>
+                        </div>
+                    `;
+                });
+                
+                summaryHTML += '</div>';
+            }
+
+            summaryContainer.innerHTML = summaryHTML;
+        }
+
+        // Reiniciar juego
+        function restartGame() {
+            document.getElementById('resultsScreen').classList.remove('active');
+            document.getElementById('welcomeScreen').classList.add('active');
+            document.getElementById('studentName').value = '';
+            answerHistory = [];
+        }
+
+        // Permitir enviar con Enter
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('answerInput').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    checkAnswer();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
